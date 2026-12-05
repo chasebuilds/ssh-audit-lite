@@ -145,6 +145,10 @@ Tests write only to pytest's `tmp_path`. CI runs ruff, pytest and a small eval o
 
 No private keys exist anywhere in this repository. Every key in `examples/` and in generated cases is a synthetic public-key blob built from seeded random bytes, with no private half: ed25519 keys are random 32-byte strings, ECDSA keys are random points on the curve (found by solving the curve equation for a random x, so no discrete log is known), and RSA and DSA values are random numbers of the right size, not real moduli. The RSA, ECDSA and ed25519 demo keys parse with `ssh-keygen -l`; ssh-keygen rejects the synthetic DSA key (its random parameters are not a valid DSA group; the reason was not investigated), which does not affect an auditor that only reads sizes. Host names use `example.com`, `example.net` and `.test`; addresses use the documentation ranges 192.0.2.0/24, 198.51.100.0/24 and 203.0.113.0/24.
 
+## Related projects
+
+- [sudoers-lint](https://github.com/chasebuilds/sudoers-lint): offline sudoers auditor with SARIF output
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
