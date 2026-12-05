@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ssh-audit-lite"
+version = "0.1.0"
+description = "Offline OpenSSH configuration auditor: sshd_config, ssh_config, authorized_keys and known_hosts, with effective-config provenance"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "chasebuilds" }]
+requires-python = ">=3.11"
+dependencies = []
+keywords = ["ssh", "openssh", "sshd_config", "audit", "hardening", "sarif", "security"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+    "Topic :: System :: Systems Administration",
+    "Environment :: Console",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5", "cryptography>=42"]
+
+[project.scripts]
+ssh-audit-lite = "ssh_audit_lite.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+extend-exclude = ["out", "build"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["ssh_audit_lite"]

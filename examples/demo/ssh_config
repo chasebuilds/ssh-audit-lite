@@ -1,0 +1,16 @@
+# Demo client config (synthetic)
+Host bastion.example.com
+    User ops
+    ForwardAgent yes
+
+Host *.lab.example.net !bastion.example.com
+    StrictHostKeyChecking no
+    UserKnownHostsFile /dev/null
+
+Host legacy.example.net
+    HostKeyAlgorithms +ssh-rsa
+    KexAlgorithms +diffie-hellman-group1-sha1
+
+Host *
+    ForwardAgent yes
+    HashKnownHosts yes

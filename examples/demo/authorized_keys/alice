@@ -1,0 +1,4 @@
+from="198.51.100.0/24" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIRoRhrLrFXiIi0pOYIUEuUdJd2ZBJUZn+mmeo7ia61r alice-laptop@workstation.test
+from="203.0.113.10" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBmkfh5wvMlRWt+kgPwvi/M70AaDl8eupZD/KNxJkvTz shared-ci@workstation.test
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAAgQDZABrJQGMpvGWwCi010UiAUHGVDq3sbxF9g253r2fUYeQWMgfQlEmWAvDumXMclFIZGek60RdFrUmIkxAcWTr1FKpOcZ08fewAph+TPWxR43DrmgqWJjrmxegY+sBDPL19q+kpxKM0v8bNdem7BJp516ejzIw9XxaSk96PyIsodQ== old-rsa@workstation.test
+from="198.51.100.0/24",verify-required sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIAiJ2/oJg7j/DL3n7RKATFvgYh3OyhxYYKt26f9o4ve+AAAABHNzaDo= alice-yubikey@workstation.test

@@ -1,0 +1,33 @@
+# Demo sshd_config (synthetic). Drop-ins are read first, so their values win.
+Include sshd_config.d/*.conf
+
+Port 22
+PermitRootLogin no
+PasswordAuthentication no
+KbdInteractiveAuthentication yes
+UsePAM yes
+X11Forwarding no
+AllowAgentForwarding no
+AllowTcpForwarding no
+MaxAuthTries 3
+LoginGraceTime 30
+ClientAliveInterval 300
+AllowGroups ssh-users admins
+KexAlgorithms curve25519-sha256,diffie-hellman-group14-sha1
+Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com
+MACs hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com
+HostKeyAlgorithms ssh-ed25519,rsa-sha2-512,rsa-sha2-256
+Subsystem sftp internal-sftp
+
+# Build agents on the lab subnet, except the jump host
+Match Address 192.0.2.0/24,!192.0.2.9
+    PasswordAuthentication yes
+    AllowTcpForwarding yes
+
+Match Group admins User *,!intern-*
+    PermitRootLogin prohibit-password
+    MaxAuthTries 6
+
+Match User legacy-backup
+    PubkeyAcceptedAlgorithms +ssh-rsa
+    Ciphers aes128-cbc
