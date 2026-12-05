@@ -148,6 +148,7 @@ No private keys exist anywhere in this repository. Every key in `examples/` and 
 ## Related projects
 
 - [sudoers-lint](https://github.com/chasebuilds/sudoers-lint): offline sudoers auditor with SARIF output
+- [sshkey-audit](https://github.com/chasebuilds/sshkey-audit): offline SSH key inventory and authorized_keys auditor
 
 ## License
 
